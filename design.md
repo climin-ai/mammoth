@@ -6,6 +6,8 @@ This is the UI direction for the [PRD](./prd.md) and [platform reference](./refe
 
 ## Appearance
 
+Mammoth and [Sabretooth](https://github.com/climin-ai/sabretooth) share Vibe’s canvas, avatar components, sizing, motion and focus behavior. Keep the silhouettes and colors distinct across hosts. Mammoth starts with a blue Clover for ambient assistance. Sabretooth starts with an amber Cat with two fangs for goal-driven engineering. Give each its own accessible name and state. A sleeping Mammoth means the privacy shutter is closed. A sleeping Sabretooth means a goal is paused.
+
 ![Four alternate Mammoth looks, from left to right, blue Clover, green Flower, pale Ghost and pink Square](./docs/bot-reference.png)
 
 Show **one** character at a time. The labels, dark backdrop and four-column arrangement belong to the reference image. The shipped HUD has a transparent background and no border, title bar, speech bubble, toolbar or second chat window.

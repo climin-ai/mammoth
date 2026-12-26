@@ -6,6 +6,8 @@ The [Mammoth PRD](./prd.md) defines the companion experience. This reference def
 
 ## What belongs where
 
+**Mammoth and [Sabretooth](https://github.com/climin-ai/sabretooth) are sibling bots built for Mothership Vibe.** Both belong in Vibe’s existing canvas and follow the same [UI component and host conventions](./design.md). Mammoth’s blue Clover offers help when the moment is right. Sabretooth’s amber Cat follows an explicit Goal Contract, tracks budgets and verifies results. Keep their identities, state and permissions separate. Neither bot depends on the other to work.
+
 Mammoth has its own repository, Linux desktop process and local data. It owns the orb, privacy shutter, sensory input, memory, interruption decisions, voice and feedback. It can keep helping when Vibe is closed.
 
 Vibe owns workspace and session identities, coding plans, tools, approvals, sandboxing, Git snapshots, worktrees and Force runs. **All coding actions go through Vibe.** Mammoth never runs project commands, edits project files or opens Vibe’s database directly. If Vibe disconnects, disable coding actions and keep the companion available.
