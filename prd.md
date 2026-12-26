@@ -159,3 +159,22 @@ Mammoth runs standalone when Mothership Vibe is closed, and automatically upgrad
 | **M2 — Go Brain, SQLite World Model & Interrupt Gate** | SQLite migrations (`working_state`, `episodes`, `nudges`, `profile`), `/api/v1/mammoth/*` loopback API (HTTP + SSE), salience scoring, cooldowns, and call/flow suppression logic. | Unit-tested gate correctly routes simulated events to `no_action`, `silent_log`, `ambient_nudge`, or `voice_speak` with cooldown and feedback persistence. |
 | **M3 — Local Senses & Day-0 Vibe Bridge** | Local webcam `dHash` sampler + Silero/WebRTC VAD in `apps/web`, Go client polling Mothership Vibe's loopback workspace/diff APIs, and first end-to-end proactive vision + coding nudges with `Send to Vibe` handoff. | Zero idle cloud calls when static/silent; real proactive nudge fires on a workspace stall and hands off cleanly to a Mothership Vibe session. |
 | **M4 — Live Voice Replies & Self-Calibration** | Go-proxied bidirectional WebSocket (`/api/v1/mammoth/live`) to a multimodal Live/Realtime API, voice playback with instant barge-in, and implicit feedback threshold tuning. | User can hear a proactive voice check-in during a pause, interrupt mid-sentence, hold a natural multi-turn voice exchange, and see ignored categories quiet down automatically. |
+
+## 9. Climin AI Gateway Pricing & Scoped API Access (Locked v1.0 · 2026-12-26)
+
+Separate from standard Climin coding-hour plans (`Lite $12 – Max $99/mo`, untouched). Local `dHash` + VAD idle observing burns **$0** cloud tokens; only active evaluations and live voice sessions draw from the pool (hard 25%/week pacing cap, zero auto-overage).
+
+| Plan | Price (USD) | Compute Pool | Weekly Cap | Includes |
+| :--- | ---: | ---: | ---: | :--- |
+| **Mammoth Lite** | **\$19 / mo** | 10,700 credits | 2,675 / wk | Est. ~2–3 active voice/vision hrs/mo\* · scoped `clm_live_` Bot API key (ZDR) |
+| **Mammoth Pro** | **\$49 / mo** | 27,500 credits | 6,875 / wk | Est. ~6–8 active voice/vision hrs/mo\* · Boost low-latency voice · scoped Bot API key |
+| **Vibe Bots Starter Bundle** | **\$39 / mo** | 8,700 Mammoth + 13,200 Sabretooth | Isolated | Saves \$9/mo · separate sub-buckets so loops never drain voice quota |
+| **Vibe Bots Factory Bundle** | **\$109 / mo** | 23,400 Mammoth + 37,700 Sabretooth | Isolated | Saves \$19/mo · Boost voice + Boost reasoning |
+| **Bot Top-Up Pack** | **\$20 one-time** | 11,200 credits | 60-day expiry | Optional escape hatch · exact micro-unit metering (`$0.000001`) |
+
+\* *Beta calibration estimate; lock exact advertised hours after benchmarking the chosen live-voice provider's `$/min` rate.* Canonical spec: `Climin AI/docs/business/04-vibe-bots-pricing-v1.0.md`.
+
+### Vibe Host Infrastructure (`BOT-15`–`BOT-18`)
+- **API Key Wiring:** Scoped `clm_live_` Mammoth key lives encrypted in **Mothership Vibe → Settings → Bots & API Keys** (OS keyring + AES-256-GCM in Go); paired Mammoth calls models via Vibe Go's scoped proxy (standalone OS-keyring fallback when Vibe is absent).
+- **On / Off Controls:** Independent **Off / Standby (`$0` idle) / Paused / Active** switch in Vibe Settings & Cockpit (defaults **Off**). Turning Off revokes grants, closes camera/mic tracks, advances privacy generation, and stops all cloud calls without affecting Sabretooth.
+- **Meters & Top-Ups:** Vibe surfaces active-hour estimates, 25%/week pacing countdown, **Boost Voice** toggle (`Mammoth Pro`), and clean `429` capped state with optional `$20` Top-Up link (zero auto-overage).

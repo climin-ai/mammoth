@@ -124,6 +124,22 @@ Existing routes below are relative to Vibe’s `/api/v1`. They identify the oper
 | Request a Force run | `POST /force`, `GET /force/{id}` | Require a separate, explicit Force choice. Use Vibe’s launch checks. Applying changes is a separate Vibe action. |
 | Show ordinary text, report window state, pair and revoke | New adapter and canvas work | Implement and test in Vibe. Sending an ordinary suggestion through `POST /chat` would start a real agent turn. |
 
+### 3.4 Host-managed API keys, powering & On/Off lifecycle (Vibe `BOT-15`–`BOT-18`)
+
+Mammoth integrates with Mothership Vibe's **separate bot infrastructure** (aligned with **Vibe Bots Pricing v1.0** — `Lite $19 / 10,700 credits`, `Pro $49 / 27,500 credits`, or isolated bundle sub-buckets `8,700 / 23,400 credits`; **standard coding-hour plans `Lite–Max` remain untouched**):
+
+- **How Mammoth is powered (zero raw key leaks):**
+  - **Paired mode (default):** The user saves their scoped `clm_live_` **Mammoth Bot API key** in Vibe (**Settings → Bots & API Keys**), encrypted in Go with AES-256-GCM under Vibe's OS keyring master key. Mammoth Go sends authorized multimodal evaluation and live-voice requests through **Vibe Go's scoped bot proxy/grant** — raw Climin keys never cross the bridge, TypeScript, or SQLite.
+  - **Standalone mode (Vibe closed/absent):** Optional fallback lets the user enter a key directly into Mammoth's own OS keyring so local ambient assistance works independently.
+- **On / Off & Pause control from Mothership Vibe (`BOT-16`):**
+  - **Off (default on fresh install):** Zero Mammoth child process running (when Vibe-supervised), bridge grant revoked, camera & mic hardware tracks severed, privacy generation incremented, zero outbound calls.
+  - **Standby (`$0` idle):** Local `dHash` frame diffing + local VAD active; zero cloud calls until a gated delta fires.
+  - **Paused:** Bridge and world model stay warm; cues, voice, and new evaluations are suppressed (`Ctrl+Shift+M` privacy shutter always overrides).
+  - **Active:** Authorized evaluation or live voice session running; Boost low-latency voice mode is gated to **Mammoth Pro / Factory Bundle**.
+  - Toggling Mammoth Off never affects Sabretooth. Closing Vibe leaves an enabled Mammoth running in the 144 px HUD unless *"Quit bots when Vibe closes"* is enabled.
+- **Pacing & cap enforcement (`BOT-18`):**
+  - Weekly pacing cap (**25% of monthly pool/week**) and hard monthly cap return `429` cleanly (zero auto-overage). On cap, Mammoth drops back to local-only/shutter-safe mode and displays a link to the optional **$20 Bot Top-Up Pack** (`11,200` credits, 60-day expiry) inside Vibe.
+
 **Text conversation.** Vibe renders Mammoth messages with their own origin and message ID in the existing feed. An explicit reply to Mammoth travels through Vibe Go to Mammoth Go. Return the answer to the same conversation after checking the selection again. Leave ordinary composer submissions on Vibe’s normal path. Never forward unrelated history, attachments or unsent text. If an answer suggests work, create a separate proposal for review.
 
 **Example handoff.** After repeated failed builds and a natural pause, Mammoth offers “Ask Vibe to plan a fix for the failing build?” Vibe shows the workspace, session, action and proposed prompt. The user may edit or dismiss it. Bind acceptance to the final reviewed content and current destination. Recheck permission, expiry, session mode and selection in Vibe Go immediately before dispatch. A changed target requires fresh confirmation. Accepting a proposal never approves a plan, tool request, permission escalation or Force apply.
