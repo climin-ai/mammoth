@@ -1,6 +1,6 @@
 # Mammoth architecture
 
-**Target · Linux v0.1** · [Requirements](./prd.md) · [Vibe integration rules](./referance.md) · [Bot design](./design.md) · [Delivery plan](./plan.md)
+**Target · Linux v0.1** · [Requirements](./prd.md) · [Vibe integration rules](./reference.md) · [Bot design](./design.md) · [Delivery plan](./plan.md)
 
 Mammoth is Mothership Vibe’s native companion. It notices a change, decides whether an interruption would help and offers a next step. Vibe owns the conversation and every coding action. Closing Vibe leaves Mammoth running independently. Reopening Vibe restores the same bot.
 

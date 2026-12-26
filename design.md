@@ -2,7 +2,7 @@
 
 **Mammoth has one visible identity, the bot.** Mothership Vibe owns the conversation. Text replies, questions, plans and approvals belong in its existing canvas. Later, Mammoth can also speak. The bot stays available when Vibe is minimized or closed.
 
-This is the UI direction for the [PRD](./prd.md) and [platform reference](./referance.md). It replaces the earlier floating text pill, separate action buttons and waveform panel. Keep the underlying privacy, interruption and approval rules.
+This is the UI direction for the [PRD](./prd.md) and [platform reference](./reference.md). It replaces the earlier floating text pill, separate action buttons and waveform panel. Keep the underlying privacy, interruption and approval rules.
 
 ## Appearance
 

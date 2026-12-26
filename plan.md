@@ -1,6 +1,6 @@
 # Mammoth development plan
 
-**Target · Linux v0.1** · [Architecture](./architecture.md) · [PRD](./prd.md) · [Vibe reference](./referance.md) · [Design](./design.md)
+**Target · Linux v0.1** · [Architecture](./architecture.md) · [PRD](./prd.md) · [Vibe reference](./reference.md) · [Design](./design.md)
 
 **Start with P0.1.** The first working integration is a read-only exchange between a real Vibe build and Mammoth. Establish that connection before building sensors, model calls or coding delegation. Every phase includes a Vibe check.
 
